@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Book Details</h1>
+
+<h2>{{ book.title }}</h2>
+
+<p>Author: {{ book.author }}</p>
+<p>Description: {{ book.description }}</p>
+<p>Published Year: {{ book.published_year }}</p>
+
+<a href="/books/{{ book.id }}/edit">Edit Book</a>
+
+<a href="/books/{{ book.id }}/delete">Delete Book</a>
+
+<h2>Reviews</h2>
+
+<a href="/reviews/create/{{ book.id }}/">Add Review</a>
+
+{% for review in book.reviews.all %}
+    <div>
+        <p>Reviewer: {{ review.reviewer_name }}</p>
+        <p>Rating: {{ review.rating }}</p>
+        <p>Comment: {{ review.comment }}</p>
+    </div>
+{% endfor %}
+
+{% endblock content %}

@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Review Details</h1>
+
+<h2>{{ review.book.title }}</h2>
+
+<p>Reviewer: {{ review.reviewer_name }}</p>
+<p>Rating: {{ review.rating }}</p>
+<p>Comment: {{ review.comment }}</p>
+
+<a href="/reviews/{{ review.id }}/edit">Edit Review</a>
+
+<a href="/reviews/{{ review.id }}/delete">Delete Review</a>
+
+{% endblock content %}
